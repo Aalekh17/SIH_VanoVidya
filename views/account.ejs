@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile - EcoFamily</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  
+  <style>
+     @import url(https://fonts.googleapis.com/css?family=Roboto:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+    @import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f1f8f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+      background-image: url(image/greenery\ image.jpg);
+      background-size: contain;
+      background-repeat: repeat;
+
+    }
+
+    .profile-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    
+    }
+
+    .profile-card h1 {
+      font-size: 1.8rem;
+      background:linear-gradient(to right , #2f8f46, #66cf80);
+      display: inline-block;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+     font-family: "Poppins" , sans-serif;
+      margin-bottom: 0.5rem;
+      border-bottom: 3px solid rgba(14, 174, 14, 0.873);
+    }
+    /* .profile-card h1::after{
+        content: "";
+    position: absolute;
+    width: 140px;
+    height: 4px;
+     background:linear-gradient(to right, #2f8f46, #78f397);
+     top:150px;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    transition: all 2s ease;
+        }
+        */
+      
+
+    .profile-card p {
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .profile-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .profile-card input[type="file"] {
+      background: #e8f7ed;
+      border: 2px dashed #2f8f46;
+      padding: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .profile-card h2 {
+      font-size: 1.1rem;
+      text-align: left;
+      color: #2f8f46;
+    }
+
+    .profile-card input[type="text"] {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .profile-card input[type="text"]:focus {
+      border-color: #2f8f46;
+      box-shadow: 0 0 0 2px rgba(47,143,70,0.2);
+    }
+
+    .profile-card button {
+      padding: 0.9rem;
+      font-family: "Poppins" , sans-serif;
+      background: #2f8f46;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      transition: all 0.3s ease;
+            box-shadow: 0 2px 2px 2px rgba(47,143,70,0.2);
+
+   
+    }
+
+    .profile-card button:hover {
+      background: #256d36;
+         transform: translateY(-2px);
+    }
+    .profile-card button:focus{
+       transform: translateY(2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+    <h1>Edit Profile</h1>
+    <p>Become a part of EcoFamily 🌱</p>
+
+    <form action="/account" method="POST" enctype="multipart/form-data">
+      <input type="file" required accept="image/png" name="profilephoto" />
+      <div>
+        <h2>Set EcoName</h2>
+        <input type="text" placeholder="EcoName" required name="Econame"/>
+      </div>
+
+      <div>
+        <h2>EcoBio</h2>
+        <input type="text" placeholder="EcoBio" required name="Bio"/>
+      </div>
+
+      <button type="submit"><i class="fa-solid fa-floppy-disk"></i>
+Save Changes</button>
+    </form>
+  </div>
+</body>
+</html>

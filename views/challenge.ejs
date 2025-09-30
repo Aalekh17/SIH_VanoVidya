@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Challenges - VanoVidya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    body {
+      background: #f1f8f3;
+      background-image:url(images/image1.jpg);
+      background-size: contain;
+      /* backdrop-filter: blur(2px); */
+      background-position: fixed;
+      background-repeat: repeat;
+      color: #2d4739;
+      height: 100vh;
+      width: 99vw;
+    }
+
+    /* Sidebar */
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .sidebar {
+      width: 280px;
+      background: #ffffff;
+      height: 100vh;
+      padding: 2rem 1.5rem;
+      border-right: 2px solid #e2f0e5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+    }
+    .logo{
+      
+      justify-content: center;
+      align-items: center;
+/* border: 1px solid red; */
+margin-top: 30px;
+    }
+    .logo_svg {
+      
+      height:150px;
+      padding-bottom: 1rem;
+    /* border: 1px solid red; */
+  margin-left:35px;
+      transform: translateY(-100px);
+      margin-bottom: 2.5rem;
+      
+    }
+    .logo h2 {
+      color: #2f8f46;
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      
+       transform: translateY(-150px);
+    }
+    .sidebar nav a {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+    .sidebar nav a:hover {
+      background: #e8f7ed;
+      color: #2f8f46;
+    }
+    .sidebar nav a.active {
+      background: #2f8f46;
+      color: #fff !important;
+      font-weight: 600;
+      border-left: 4px solid #1e6d34;
+      padding-left: 1rem;
+      border-radius: 6px 0 0 6px;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 300px;
+      padding: 2rem;
+      flex: 1;
+    }
+    h1 {
+      text-align: center;
+      
+      margin-top: 1rem;
+      font-size: 2.2rem;
+      color: #1b5e20;
+       margin-bottom: 2rem;
+       /* text-shadow: 1px 2px 1px rgba(33, 189, 12, 0.5); */
+      
+    }
+    .subtitle {
+      text-align: center;
+      margin: 0.5rem 0 2rem 0;
+      font-size: 1.2rem;
+      color: #4e6d50;
+      font-weight: 500;
+      text-shadow: 1px 1px 1px rgba(33, 189, 12, 0.5);
+      /* background: linear-gradient(90deg, #a8e6a1, #66bb6a); */
+      
+    }
+
+    /* Challenge Section */
+    .form-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      color: #2e7d32;
+      border-bottom: 2px solid #c8e6c9;
+      padding-bottom: 0.5rem;
+    }
+    form {
+      margin: 1.2rem 0;
+    }
+    .challenge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0faf4;
+      border: 1px solid #d0e6d6;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      min-height: 70px;
+      gap: 1rem;
+    }
+    .challenge input[name="Challenges"] {
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2d4739;
+      flex: 2;
+    }
+    .challenge button input[name="points"] {
+      display: none;
+    }
+    .points-display {
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-weight: bold;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .challenge button {
+      background: linear-gradient(135deg, #43a047, #2e7d32);
+      border: none;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.3s ease-in-out;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .challenge button:hover {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    }
+    #logoutbutt{
+      display: flex;
+      width:150px;
+      justify-content: center;
+      height:30px;
+      background-color:white;
+      border:none;
+      
+
+    }
+    #txtt{
+      font-size: large;
+      
+
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <aside class="sidebar">
+      <div>
+
+
+        <!--logo-->
+        <div class="logo"> 
+          
+          <svg class="logo_svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient for leaves -->
+    <linearGradient id="leafGradient" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#66bb6a"/>
+      <stop offset="100%" stop-color="#2e7d32"/>
+    </linearGradient>
+
+    <!-- Gradient for text -->
+    <linearGradient id="textGradient" x1="0" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4caf50"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+
+    <!-- Vein pattern -->
+    <pattern id="veinPattern" patternUnits="userSpaceOnUse" width="4" height="4">
+      <path d="M2 0 L2 4" stroke="#4caf50" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Group containing all leaves originating closer to the text -->
+  <g transform="translate(100,150)">
+    <!-- Center Leaf pointing upward -->
+    <g transform="rotate(-20)">
+      <path d="M0 0 
+               C5 -15, 25 -25, 15 -45
+               C10 -35, -5 -35, 0 0 Z"
+            fill="url(#leafGradient)" />
+      <path d="M5 -20 L0 -5 L-5 -20" stroke="#4caf50" stroke-width="0.5" fill="none"/>
+    </g>
+
+    <!-- Right Leaf rotated 45 degrees counterclockwise (-45°) -->
+    <g transform="rotate(30)">
+      <path d="M0 0 
+               C5 -15, 25 -25, 15 -45
+               C10 -35, -5 -35, 0 0 Z"
+            fill="url(#leafGradient)" />
+      <path d="M5 -20 L0 -5 L-5 -20" stroke="#4caf50" stroke-width="0.5" fill="none"/>
+    </g>
+
+    <!-- Left Leaf rotated 45 degrees clockwise (+45°) -->
+    <g transform="rotate(-70)">
+      <path d="M0 0 
+               C5 -15, 25 -25, 15 -45
+               C10 -35, -5 -35, 0 0 Z"
+            fill="url(#leafGradient)" />
+      <path d="M5 -20 L0 -5 L-5 -20" stroke="#4caf50" stroke-width="0.5" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Text below leaves with bold font and gradient fill -->
+  <text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="url(#textGradient)">
+    VANOVIDYA
+  </text>
+</svg>
+          
+          
+          
+        <nav>
+
+
+
+
+          <a href="/" style="display: flex; align-items: center; text-decoration: none;"><div>
+  <!-- Dashboard Icon -->
+  <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3h7v7H3z"></path>
+    <path d="M14 3h7v4h-7z"></path>
+    <path d="M14 11h7v10h-7z"></path>
+    <path d="M3 14h7v7H3z"></path>
+  </svg>
+</div>
+
+Dashboard</a>
+
+
+
+
+
+
+
+          <a href="/lesson" style="display: flex; align-items: center; text-decoration: none; ">
+            
+
+ <div>
+  <!-- Lessons Icon -->
+
+
+<svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ 
+  <rect x="3" y="4" width="18" height="14" rx="2" ry="2"/>
+  
+  
+  <line x1="12" y1="18" x2="12" y2="22"/>
+  <line x1="8" y1="22" x2="16" y2="22"/>
+  
+ 
+  <path d="M8 8h3v6H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+  <path d="M13 8h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-3V8z"/>
+  <!-- Center fold line -->
+  <line x1="12" y1="8" x2="12" y2="14"/>
+  
+
+  <line x1="9" y1="10" x2="10.5" y2="10"/>
+  <line x1="9" y1="12" x2="10.5" y2="12"/>
+  <line x1="13.5" y1="10" x2="15" y2="10"/>
+  <line x1="13.5" y1="12" x2="15" y2="12"/>
+</svg>
+
+</div>
+
+            
+            Lessons</a>
+
+
+
+
+
+
+          <a href="/challenges" class="active">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg"
+     width="24" height="24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Trophy cup -->
+  <path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/>
+  <!-- Handles -->
+  <path d="M8 6H5a2 2 0 0 0 0 4h3"/>
+  <path d="M16 6h3a2 2 0 0 1 0 4h-3"/>
+  <!-- Stem -->
+  <line x1="12" y1="12" x2="12" y2="17"/>
+  <!-- Base -->
+  <rect x="9" y="17" width="6" height="4" rx="1"/>
+  <!-- Decorative star inside cup -->
+  <path d="M12 6.5l.8 1.6 1.7.2-1.3 1.2.3 1.7-1.5-.8-1.5.8.3-1.7-1.3-1.2 1.7-.2z"/>
+</svg>
+            
+            Challenges</a>
+
+
+
+
+
+
+
+
+            <a href="/ecopost">
+              
+              <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer circle (compass body) -->
+  <circle cx="12" cy="12" r="10"/>
+  
+  <!-- Compass needle -->
+  <polygon points="12 7 14.5 14.5 12 12 9.5 14.5 12 7"/>
+  
+  <!-- Center dot -->
+  <circle cx="12" cy="12" r="1"/>
+  
+  <!-- Direction markers -->
+  <line x1="12" y1="2" x2="12" y2="4"/>
+  <line x1="12" y1="20" x2="12" y2="22"/>
+  <line x1="2" y1="12" x2="4" y2="12"/>
+  <line x1="20" y1="12" x2="22" y2="12"/>
+</svg>
+              
+              
+              Explore</a>
+
+
+
+
+
+
+
+          <%if(user.role==='student'){%>
+            <a href="/leaderboard">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Podium bars -->
+  <rect x="4" y="12" width="4" height="8" rx="1"/>
+  <rect x="10" y="8" width="4" height="12" rx="1"/>
+  <rect x="16" y="4" width="4" height="16" rx="1"/>
+  
+  <!-- Crowns / indicators above each bar -->
+  <path d="M6 11l.8-1 .8 1 .8-1 .8 1" />     <!-- Small crown above 2nd place -->
+  <path d="M12 7l1-1 1 1 1-1 1 1" />          <!-- Medium crown above 1st place -->
+  <path d="M18 3l.8-1 .8 1 .8-1 .8 1" />      <!-- Small crown above 3rd place -->
+</svg>
+
+            
+            
+            Leaderboard</a>
+          <%}%>
+
+
+
+
+
+
+          <a href="/course">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Book outline -->
+  <path d="M4 19V6a2 2 0 0 1 2-2h6v15H6a2 2 0 0 1-2-2z"/>
+  <path d="M20 19V6a2 2 0 0 0-2-2h-6v15h6a2 2 0 0 0 2-2z"/>
+  <!-- Center fold line -->
+  <line x1="12" y1="4" x2="12" y2="20"/>
+  
+  <!-- Left page lines -->
+  <line x1="6.5" y1="8" x2="10" y2="8"/>
+  <line x1="6.5" y1="11" x2="10" y2="11"/>
+  <line x1="6.5" y1="14" x2="10" y2="14"/>
+  
+  <!-- Right page lines -->
+  <line x1="14" y1="8" x2="17.5" y2="8"/>
+  <line x1="14" y1="11" x2="17.5" y2="11"/>
+  <line x1="14" y1="14" x2="17.5" y2="14"/>
+  
+  <!-- Elegant bookmark -->
+  <path d="M12 4v4l1.5-1 1.5 1V4"/>
+</svg>
+
+            
+            Courses</a>
+
+
+
+
+
+
+          <a href="/resource">
+   
+
+            <i class="fa-solid fa-bag-shopping"></i>
+            Ecoproducts</a>
+
+
+
+
+
+
+
+          <a href="/events"> 
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Calendar frame -->
+  <rect x="3" y="5" width="18" height="16" rx="2" ry="2"/>
+  <!-- Top binding lines -->
+  <line x1="16" y1="3" x2="16" y2="7"/>
+  <line x1="8" y1="3" x2="8" y2="7"/>
+  <!-- Horizontal divider -->
+  <line x1="3" y1="11" x2="21" y2="11"/>
+  <!-- Event dots -->
+  <circle cx="8" cy="15" r="1"/>
+  <circle cx="12" cy="15" r="1"/>
+  <circle cx="16" cy="15" r="1"/>
+</svg>
+            
+            
+             Events</a>
+
+
+
+
+
+
+
+          <a href="/profile">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Head outline -->
+  <circle cx="12" cy="8" r="4"/>
+  
+  <!-- Eyes -->
+  <circle cx="10.5" cy="7.5" r="0.5"/>
+  <circle cx="13.5" cy="7.5" r="0.5"/>
+  
+  <!-- Smile -->
+  <path d="M10 9.5c.5.5 1 .7 2 .7s1.5-.2 2-.7"/>
+  
+  <!-- Shoulders / body -->
+  <path d="M4 20c0-3.5 4-6 8-6s8 2.5 8 6"/>
+</svg>
+
+            
+            Profile</a>
+
+
+
+
+
+
+
+          <form action="/logout" method="POST">
+            <button type="submit" id="logoutbutt">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+  <polyline points="16 17 21 12 16 7"/>
+  <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg> 
+
+
+<p id="txtt">Logout</p></button>
+          </form>
+
+
+
+
+
+        </nav>
+      </div>
+    </aside>
+
+  
+    <main class="main-content">
+      <h1>🌍 Eco Challenges</h1>
+      <p class="subtitle">Take action, complete challenges, and earn <strong>EcoCoin 🪙</strong> to make our planet greener 🌱</p>
+
+      <div class="form-container">
+        <h2>At Home</h2>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Switch off unused lights & appliances – save energy daily"/><span class="points-display">2 eco🪙</span><button type="submit"><input name="points" readonly value="2"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Use LED bulbs instead of regular bulbs"/><span class="points-display">1 eco🪙</span><button type="submit"><input name="points" readonly value="1"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Air dry clothes instead of using a dryer"/><span class="points-display">3 eco🪙</span><button type="submit"><input name="points" readonly value="3"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Compost kitchen waste to reduce landfill impact"/><span class="points-display">4 eco🪙</span><button type="submit"><input name="points" readonly value="4"/>Post</button></span></form>
+      </div>
+
+
+      <div class="form-container">
+        <h2>Outdoors</h2>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Pick up 5 pieces of litter on your walk"/><span class="points-display">2 eco🪙</span><button type="submit"><input name="points" readonly value="2"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Plant a tree or native plant in your area"/><span class="points-display">5 eco🪙</span><button type="submit"><input name="points" readonly value="5"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Cycle or walk instead of driving for a short trip"/><span class="points-display">3 eco🪙</span><button type="submit"><input name="points" readonly value="3"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Join a local clean-up drive or volunteer for a green event"/><span class="points-display">4 eco🪙</span><button type="submit"><input name="points" readonly value="4"/>Post</button></span></form>
+      </div>
+
+  
+      <div class="form-container">
+        <h2>Lifestyle</h2>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Use a reusable water bottle instead of plastic bottles"/><span class="points-display">2 eco🪙</span><button type="submit"><input name="points" readonly value="2"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Have a meat-free day"/><span class="points-display">3 eco🪙</span><button type="submit"><input name="points" readonly value="3"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Bring your own shopping bag instead of plastic bags"/><span class="points-display">1 eco🪙</span><button type="submit"><input name="points" readonly value="1"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Buy second-hand or thrift clothes instead of fast fashion"/><span class="points-display">3 eco🪙</span><button type="submit"><input name="points" readonly value="3"/>Post</button></span></form>
+      </div>
+
+    
+      <div class="form-container">
+        <h2>Community</h2>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Educate one friend about recycling today"/><span class="points-display">2 eco🪙</span><button type="submit"><input name="points" readonly value="2"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Host or attend a sustainability workshop"/><span class="points-display">5 eco🪙</span><button type="submit"><input name="points" readonly value="5"/>Post</button></span></form>
+      </div>
+
+      
+      <div class="form-container">
+        <h2>Digital Habits</h2>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Unsubscribe from 3 unwanted emails to reduce carbon footprint"/><span class="points-display">2 eco🪙</span><button type="submit"><input name="points" readonly value="2"/>Post</button></span></form>
+        <form action="/post" method="POST"><span class="challenge"><input name="Challenges" readonly value="Reduce video streaming quality when HD is not needed"/><span class="points-display">1 eco🪙</span><button type="submit"><input name="points" readonly value="1"/>Post</button></span></form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

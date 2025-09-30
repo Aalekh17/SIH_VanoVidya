@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%=pagetitle%></title>
+  <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+  height:auto;
+  width:80vw;
+
+}
+
+/* Background */
+#back {
+  min-height: 100vh;
+  width: 90vw;
+  background: linear-gradient(135deg, #e6f7ec, #f5fff5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  /* border: 2px solid red; */
+  background-image: url(./images/image1.jpg);
+  background-size:contain;
+  background-repeat: repeat;
+  backdrop-filter: blur(0.4px);
+  margin-left:60px;
+
+}
+
+/* Container */
+#container {
+  display: flex;
+  height: auto;
+  align-items: center;
+  gap: 30px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0px 6px 20px rgba(0, 100, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+#container:hover {
+  transform: translateY(-5px);
+}
+
+/* Image */
+#img {
+  height: 400px;
+  width: 400px;
+  border-radius: 15px;
+  border: 2px solid #cde8cd;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(34, 139, 34, 0.15);
+}
+
+/* Center content */
+#center {
+  height: auto;
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 10px;
+}
+
+#title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+#desc {
+  font-size: 16px;
+  font-weight: 500;
+  color: #4e6f50;
+  line-height: 1.5;
+}
+
+#price {
+  font-size: 26px;
+  font-weight: bold;
+  color: #1b5e20;
+}
+
+/* Right card */
+#right {
+  border: none;
+  background: linear-gradient(145deg, #e8f5e9, #f0fff0);
+  height: 380px;
+  width: 280px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  box-shadow: 0 6px 15px rgba(0, 128, 0, 0.12);
+  padding: 20px;
+}
+
+#del {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: #2f4f2f;
+}
+
+/* Eco Points */
+#points {
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(90deg, #2e7d32, #66bb6a);
+  height: 45px;
+  width: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  box-shadow: 0px 4px 10px rgba(46, 125, 50, 0.3);
+  letter-spacing: 1px;
+}
+
+/* Button */
+#butt {
+  border: none;
+  height: 45px;
+  width: 120px;
+  background: linear-gradient(135deg, #81c784, #388e3c);
+  color: white;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 12px rgba(34, 139, 34, 0.3);
+}
+
+#butt:hover {
+  background: linear-gradient(135deg, #66bb6a, #2e7d32);
+  transform: scale(1.05);
+}
+
+
+</style>
+</head>
+<body>
+  <div id="back">
+    <%product.forEach(prod=>{%>
+    <div id="container">
+      <img src="<%=prod.photo%>" alt="decor" id="img">
+      <div id="center">
+        <div id="title"><%=prod.resourcename%></div>
+        <div id="desc"><%=prod.detail%></div>
+        <div id="price">₹<%=prod.price%></div>
+      </div>
+      <div id="right">
+        <div id="del">Free delivery Tuesday,25 September using ecopoints</div>
+        <div id="points"><%=prod.points%> ecopoints</div>
+        <input type="button" value="Buy Now" id="butt">
+      </div>
+    </div>
+    <%})%>
+
+  </div>
+  
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #a8e6cf, #81c784, #4caf50);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+      animation: float 3s ease-in-out infinite;
+      color: #1b5e20;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      opacity: 0.95;
+      color: #2e7d32;
+      font-weight: 500;
+    }
+
+    a button {
+      background: #c8e6c9;
+      color: #1b5e20;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.25);
+    }
+
+    a button:hover {
+      background: #2e7d32;
+      color: #fff;
+      transform: scale(1.1);
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.35);
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Cartoon planet style */
+    .planet {
+      font-size: 6rem;
+      animation: spin 12s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .leaf {
+      font-size: 2rem;
+      position: absolute;
+      animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; transform: rotate(0deg); }
+      100% { top: 110%; opacity: 0; transform: rotate(360deg); }
+    }
+
+    /* Different green shades for leaves */
+    .leaf1 { color: #2e7d32; left: 20%; animation-duration: 6s; }
+    .leaf2 { color: #388e3c; left: 50%; animation-duration: 7s; }
+    .leaf3 { color: #66bb6a; left: 70%; animation-duration: 5.5s; }
+    .leaf4 { color: #81c784; left: 35%; animation-duration: 6.5s; }
+    .leaf5 { color: #a5d6a7; left: 85%; animation-duration: 7.5s; }
+  </style>
+</head>
+<body>
+  <div class="planet">🌍</div>
+  <h1>Ooops! Page Not Found 🚧</h1>
+  <p>Looks like this eco-path doesn’t exist 🌱💨</p>
+  <a href="/"><button>⬅ Back to Home</button></a>
+
+  <div class="leaf leaf1">🍃</div>
+  <div class="leaf leaf2">🍃</div>
+  <div class="leaf leaf3">🍃</div>
+  <div class="leaf leaf4">🍃</div>
+  <div class="leaf leaf5">🍃</div>
+</body>
+</html>

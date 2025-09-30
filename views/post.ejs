@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eco Content</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+
+  /* Body and general layout */
+  body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url(image/greenery\ image.jpg);
+    background-size: contain;
+
+    /* background: linear-gradient(to bottom right, #e9f7ef, #d4efdf); */
+    color: #2d4739;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  /* Header section */
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+    background: linear-gradient(to bottom, rgb(236, 249, 234),rgb(195, 234, 217));
+    border-radius: 1rem;
+    margin-top: 10px;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+     box-shadow:0 2px 4px rgba(0, 0, 0, 0.3) ;
+  }
+
+  h1 {
+    display: inline-block;
+    color: #145a32;
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid rgb(67, 97, 52);
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #1e3d2c;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* Form container */
+  form {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 400px;
+  }
+
+  /* Labels */
+  label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #145a32;
+    margin-bottom: 0.3rem;
+    display: block;
+    padding-left: 0.5rem;
+  }
+
+  /* File input */
+  input[type="file"] {
+    padding: 0.8rem;
+    border: 2px dashed #27ae60;
+    border-radius: 12px;
+    background: #f9fefb;
+    cursor: pointer;
+    color: #145a32;
+    width: 100%;
+    font-size: 1rem;
+    transition: border 0.3s ease, background 0.3s ease;
+    box-sizing: border-box;
+  }
+  input[type="file"]:hover {
+    border-color: #1d8348;
+    background: #f0fef6;
+  }
+
+  /* Textarea input */
+  .challenge-box, .points-input {
+    width: 100%;
+    min-height: 140px; /* slightly taller for clarity */
+    padding: 1.2rem;
+    border: 1.5px solid #a9dfbf;
+    border-radius: 12px;
+    background: #f0fef6;
+    font-weight: 500;
+    color: #145a32;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    box-sizing: border-box;
+    resize: none;
+    overflow-y: auto;
+  }
+
+  /* Points display */
+  .points-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #e9f9ef;
+    border: 1.5px solid #a5d6a7;
+    border-radius: 14px;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #1e8449;
+  }
+
+  .points-display span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #27ae60;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 8px rgba(39, 174, 96, 0.3);
+  }
+
+  .points-display input {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    width: auto; 
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* Submit button */
+  button {
+    background: #27ae60;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+  button:hover {
+    background: #1d8348;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.25);
+  }
+  button:focus{
+     transform: translateY(0px);
+     box-shadow: 0 8px 15px rgba(39, 174, 96, 0.25);
+  }
+  button i{
+    margin-right: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    form {
+      width: 90%;
+      padding: 1.5rem;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    p {
+      font-size: 1rem;
+    }
+    .challenge-box {
+      min-height: 120px;
+      font-size: 1rem;
+    }
+    .points-display {
+      font-size: 1rem;
+      padding: 0.8rem 1rem;
+    }
+    .points-display span {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Eco Content</h1>
+    <p>Upload your image and complete the eco challenge. Share planet-positive actions and earn eco coins for your contribution 🌱</p>
+  </div>
+
+  <form action="/profile" method="POST" enctype="multipart/form-data">
+    <div>
+      <label for="challengeImage">Upload Image</label>
+      <input type="file" id="challengeImage" required name="challengeImage" accept="image/png"/>
+    </div>
+
+    <div>
+      <label for="challenge">Eco Challenge</label>
+      <textarea class="challenge-box" name="challenge" readonly required><%= ecochallenge %></textarea>
+    </div>
+
+    <div class="points-display">
+      🎉 Earned <input type="hidden" name="points" value="<%= point %>"><span><%= point %> eco🪙</span></input>
+    </div>
+
+    <button type="submit">  <i class="fas fa-upload"></i>Upload</button>
+  </form>
+</body>
+</html>

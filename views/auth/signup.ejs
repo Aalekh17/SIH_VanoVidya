@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%=pagetitle%></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f1f8f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-image: url(greenery\ image.jpg);
+      background-size: contain;
+      /* backdrop-filter: blur(2px); */
+      background-position: fixed;
+      background-repeat: repeat;
+      color: #2d4739;
+      
+      width: 100vw;
+}
+
+.login-container {
+  background: #ffffff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #2f8f46;
+  
+}
+
+h1 {
+  font-size: 1.7rem;
+  text-align: center;
+  margin-bottom: 0.3rem;
+  color: #222;
+/* position: absolute;
+z-index: 2; */
+}
+h1 img{
+  
+  width: 140px;
+ transform:scale(1.11);
+ /* position: relative;
+ z-index: 1; */
+
+margin-left: 10px;
+  
+}
+
+
+.brand {
+  color: #2f8f46;
+  font-weight: bold;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.login-form label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #bcdcbc;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+  background: #f1fbf1;
+}
+
+.password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.password-row .forgot {
+  font-size: 0.8rem;
+  color: #2f8f46;
+  text-decoration: none;
+}
+
+.password-row .forgot:hover {
+  text-decoration: underline;
+}
+
+.role-label {
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.roles {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.roles label {
+  font-size: 0.9rem;
+  color: #444;
+}
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #2f8f46, #3fa75a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 2px rgba(47, 143, 70, 0.3);
+}
+
+
+.login-btn:hover {
+ 
+
+  background: linear-gradient(135deg, #256d36, #34994f);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(47, 143, 70, 0.4);
+
+
+}
+
+.signup-text {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.signup-text a {
+  color: #2f8f46;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="login-container">
+              
+     
+    <h1>Create your<span class="brand"> <img src="vano3.jpg" alt=""></span>Account</h1>
+    <p class="subtitle">Create your account and continue your eco-journey.</p>
+
+    <form class="login-form" action="/postuser" method="POST">
+      <label for="email">Name:</label>
+      <input type="text" id="email" name="name" placeholder="Enter your name">
+      <label for="email">Email:</label>
+      <input type="text" id="email" name="email" placeholder="Enter your credentials">
+
+      <div class="password-row">
+        <label for="password">Password</label>
+        
+      </div>
+      <input type="password" name="password" id="password" placeholder="Enter your password">
+
+      <p class="role-label">Select your role</p>
+      <div class="roles">
+        <label><input type="radio" value="student" name="role" checked> Student</label>
+        <label><input type="radio" value="teacher" name="role"> Teacher</label>
+        <label><input type="radio" value="coordinator" name="role"> Coordinator</label>
+      </div>
+
+      <button type="submit" class="login-btn"><i class="fas fa-user-plus"></i>
+Signup</button>
+
+      <p class="signup-text">Already have an account? <a href="/login">Login</a></p>
+    </form>
+  </div>
+</body>
+</html>

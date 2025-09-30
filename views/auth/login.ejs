@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%=pagetitle%></title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- <style>
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f1f8f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.login-container {
+  background: #ffffff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #2f8f46;
+}
+
+h1 {
+  font-size: 1.7rem;
+  text-align: center;
+  margin-bottom: 0.3rem;
+  color: #222;
+}
+
+.brand {
+  color: #2f8f46;
+  font-weight: bold;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.login-form label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #bcdcbc;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+  background: #f1fbf1;
+}
+
+.password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.password-row .forgot {
+  font-size: 0.8rem;
+  color: #2f8f46;
+  text-decoration: none;
+}
+
+.password-row .forgot:hover {
+  text-decoration: underline;
+}
+
+.role-label {
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.roles {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.roles label {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: #2f8f46;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-btn:hover {
+  background: #256d36;
+}
+
+.signup-text {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.signup-text a {
+  color: #2f8f46;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+  </style> -->
+
+<style>
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+   font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e6f5ec, #f9fff9);
+  background-image: url(../images/image1.jpg);
+  background-size:contain;
+  background-repeat: repeat;
+
+  backdrop-filter: blur(1px);
+}
+
+/* Container */
+.login-container {
+  background: #ffffffcc;
+  padding: 2.5rem 3rem 2.5rem 3rem;
+  border-radius: 18px;
+  width: 400px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(47, 143, 70, 0.25);
+  border: 2px solid #d8f0df;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(47,143,70,0.15), transparent 70%);
+  border-radius: 50%;
+}
+
+.login-container::after {
+  content: "";
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(100,200,120,0.15), transparent 70%);
+  border-radius: 50%;
+}
+
+/* Headings */
+h1 {
+  font-size: 1.9rem;
+  text-align: center;
+  margin-bottom: 0.3rem;
+  color: #1d3d27;
+  font-weight: 700;
+}
+.logo_img {
+      
+      height:100px;
+   
+    /* border: 1px solid red; */
+ 
+      
+    
+      
+    }
+
+.brand {
+  color: #2f8f46;
+  font-weight: 800;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+
+/* Form Inputs */
+.login-form label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: #2f4f2f;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #b5d9b5;
+  border-radius: 10px;
+  margin-bottom: 1.3rem;
+  background: #f4fbf6;
+  transition: all 0.3s ease;
+}
+
+.login-form input:focus {
+  border-color: #2f8f46;
+  box-shadow: 0 0 8px rgba(47, 143, 70, 0.3);
+  outline: none;
+}
+
+/* Password Row */
+.password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.password-row .forgot {
+  font-size: 0.8rem;
+  color: #2f8f46;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.password-row .forgot:hover {
+  color: #256d36;
+  text-decoration: underline;
+}
+
+/* Roles */
+.role-label {
+  margin-bottom: 0.5rem;
+  color: #2f4f2f;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.roles {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.roles label {
+  font-size: 0.9rem;
+  color: #2f4f2f;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #2f8f46, #3fa75a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(47, 143, 70, 0.3);
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #256d36, #34994f);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(47, 143, 70, 0.4);
+}
+
+/* Signup Text */
+.signup-text {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #2f4f2f;
+}
+
+.signup-text a {
+  color: #2f8f46;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.signup-text a:hover {
+  color: #256d36;
+  text-decoration: underline;
+}
+
+
+
+
+</style>
+
+
+</head>
+<body>
+  <div class="login-container">
+    <h1>Welcome to <span class="brand">
+
+<img class="logo_img" src="../images/vanovidya2logo.png" alt="EcoTrack Logo">
+          
+          
+          
+
+
+    </span></h1>
+    <p class="subtitle">Log in to your account to continue your eco-journey.</p>
+
+    <form class="login-form" action="/postlogin" method="POST">
+      <label for="email">Email:</label>
+      <input type="text" id="email" name="email" placeholder="Enter your credentials">
+
+      <div class="password-row">
+        <label for="password">Password</label>
+        
+      </div>
+      <input type="password" id="password" name="password" placeholder="Enter your password">
+
+      <p class="role-label">Select your role</p>
+      <div class="roles">
+        <label><input type="radio" name="role" value="student"> Student</label>
+        <label><input type="radio" name="role" value="teacher"> Teacher</label>
+        <label><input type="radio" name="role" value="coordinator" checked> Coordinator</label>
+      </div>
+
+      <button type="submit" class="login-btn"> <i class="fas fa-user-plus"></i> Login</button>
+
+      <p class="signup-text">Don’t have an account? <a href="/signup">Sign up</a></p>
+    </form>
+  </div>
+</body>
+</html>

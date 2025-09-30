@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eco Quiz - VanoVidya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      background: url(image/greenery\ image.jpg) repeat fixed;
+      background-size: contain;
+      color: #2d4739;
+    }
+    /* Sidebar */
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .sidebar {
+      width: 280px;
+      background: #ffffff;
+      height: 100vh;
+      padding: 2rem 1.5rem;
+      border-right: 2px solid #e2f0e5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+    }
+    .logo{
+      
+      justify-content: center;
+      align-items: center;
+/* border: 1px solid red; */
+margin-top: 30px;
+    }
+    .logo_svg {
+      
+      height:150px;
+      padding-bottom: 1rem;
+    /* border: 1px solid red; */
+  margin-left:35px;
+      transform: translateY(-100px);
+      margin-bottom: 2.5rem;
+      
+    }
+    .logo h2 {
+      color: #2f8f46;
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      
+       transform: translateY(-150px);
+    }
+    .sidebar nav a {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+    .sidebar nav a:hover {
+      background: #e8f7ed;
+      color: #2f8f46;
+    }
+    .sidebar nav a.active {
+      background: #2f8f46;
+      color: #fff !important;
+      font-weight: 600;
+      border-left: 4px solid #1e6d34;
+      padding-left: 1rem;
+      border-radius: 6px 0 0 6px;
+    }
+.fa-bag-shopping{
+  padding-right: 10px;
+ 
+}
+    .main-content {
+      margin-left: 260px;
+      padding: 3rem 2.5rem;
+      flex: 1;
+      /* background: linear-gradient(135deg, #f4f9f4, #e8f4e8); */
+    }
+
+    h1 {
+      background: linear-gradient(to top, #2f8f46, #92e7a6);
+      color: transparent;
+      display: inline-block;
+      background-clip: text;
+      -webkit-background-clip: text;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #2f8f46;
+     
+     padding-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 2rem;
+      color: #4a4a4a;
+      font-size: 1.1rem;
+      font-weight: 400;
+      
+    }  
+    .header{
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 2px  4px rgba(0,0,0,0.6);
+      padding-bottom: 0.04px;
+      margin-bottom: 20px;
+      padding-left: 20px;
+      padding-right: 20px;
+    display: inline-block;
+  
+
+    }
+    .topics {
+      background: #2f8f46;
+      padding: 2.5rem;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .topic-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      background: #f9fffa;
+    }
+
+    .topic-card h3 {
+      color: #2f8f46;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .quiz-container {
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3rem 0;
+      min-height: 70vh;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 800px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      padding: 2.5rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .instruction {
+      background: #e6f3ea;
+      border-left: 6px solid #2f8f46;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2f8f46;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .instruction::before {
+      content: "ℹ";
+      font-size: 1.4rem;
+    }
+
+    .quiz-header h2 {
+      font-size: 1.5rem;
+      color: #2f8f46;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .options {
+      list-style: none;
+      margin: 1.5rem 0;
+      padding: 0;
+    }
+
+    .options li {
+      background: #f8fdf9;
+      border: 2px solid #e0f2e9;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .options li:hover {
+      background: #e7f6ea;
+      border-color: #2f8f46;
+      transform: translateX(5px);
+    }
+
+    .options li.selected {
+      border-color: #2f8f46;
+      background: #d9f3e0;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(47, 143, 70, 0.2);
+    }
+
+    .quiz-footer {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      background: #2f8f46;
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: #267a3a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .score-card {
+      text-align: center;
+      padding: 3rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .score-card h2 {
+      color: #2f8f46;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .score-card .btn {
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 80px;
+        padding: 1.5rem 0.5rem;
+      }
+
+      .main-content {
+        margin-left: 80px;
+        padding: 1.5rem;
+      }
+
+      nav a {
+        justify-content: center;
+        padding: 0.8rem;
+        font-size: 0;
+      }
+
+      nav a .material-icons {
+        font-size: 1.8rem;
+      }
+
+      .topics {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        padding: 1.5rem;
+      }
+
+      .quiz-card {
+        padding: 1.5rem;
+      }
+
+      .quiz-header h2 {
+        font-size: 1.3rem;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+      <div>
+
+
+        <!--logo-->
+        <div class="logo"> 
+          
+          <svg class="logo_svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient for leaves -->
+    <linearGradient id="leafGradient" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#66bb6a"/>
+      <stop offset="100%" stop-color="#2e7d32"/>
+    </linearGradient>
+
+    <!-- Gradient for text -->
+    <linearGradient id="textGradient" x1="0" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4caf50"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+
+    <!-- Vein pattern -->
+    <pattern id="veinPattern" patternUnits="userSpaceOnUse" width="4" height="4">
+      <path d="M2 0 L2 4" stroke="#4caf50" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Group containing all leaves originating closer to the text -->
+  <g transform="translate(100,150)">
+    <!-- Center Leaf pointing upward -->
+    <g transform="rotate(-20)">
+      <path d="M0 0 
+               C5 -15, 25 -25, 15 -45
+               C10 -35, -5 -35, 0 0 Z"
+            fill="url(#leafGradient)" />
+      <path d="M5 -20 L0 -5 L-5 -20" stroke="#4caf50" stroke-width="0.5" fill="none"/>
+    </g>
+
+    <!-- Right Leaf rotated 45 degrees counterclockwise (-45°) -->
+    <g transform="rotate(30)">
+      <path d="M0 0 
+               C5 -15, 25 -25, 15 -45
+               C10 -35, -5 -35, 0 0 Z"
+            fill="url(#leafGradient)" />
+      <path d="M5 -20 L0 -5 L-5 -20" stroke="#4caf50" stroke-width="0.5" fill="none"/>
+    </g>
+
+    <!-- Left Leaf rotated 45 degrees clockwise (+45°) -->
+    <g transform="rotate(-70)">
+      <path d="M0 0 
+               C5 -15, 25 -25, 15 -45
+               C10 -35, -5 -35, 0 0 Z"
+            fill="url(#leafGradient)" />
+      <path d="M5 -20 L0 -5 L-5 -20" stroke="#4caf50" stroke-width="0.5" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Text below leaves with bold font and gradient fill -->
+  <text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="url(#textGradient)">
+    VANOVIDYA
+  </text>
+</svg>
+          
+          
+          
+        <nav>
+
+
+
+
+          <a href="/" style="display: flex; align-items: center; text-decoration: none;"><div>
+  <!-- Dashboard Icon -->
+  <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3h7v7H3z"></path>
+    <path d="M14 3h7v4h-7z"></path>
+    <path d="M14 11h7v10h-7z"></path>
+    <path d="M3 14h7v7H3z"></path>
+  </svg>
+</div>
+
+Dashboard</a>
+
+
+
+
+
+
+
+          <a href="/lesson" style="display: flex; align-items: center; text-decoration: none; ">
+            
+
+ <div>
+  <!-- Lessons Icon -->
+
+
+<svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ 
+  <rect x="3" y="4" width="18" height="14" rx="2" ry="2"/>
+  
+  
+  <line x1="12" y1="18" x2="12" y2="22"/>
+  <line x1="8" y1="22" x2="16" y2="22"/>
+  
+ 
+  <path d="M8 8h3v6H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+  <path d="M13 8h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-3V8z"/>
+  <!-- Center fold line -->
+  <line x1="12" y1="8" x2="12" y2="14"/>
+  
+
+  <line x1="9" y1="10" x2="10.5" y2="10"/>
+  <line x1="9" y1="12" x2="10.5" y2="12"/>
+  <line x1="13.5" y1="10" x2="15" y2="10"/>
+  <line x1="13.5" y1="12" x2="15" y2="12"/>
+</svg>
+
+</div>
+
+            
+            Lessons</a>
+
+
+
+
+
+
+          <a href="/challenges" class="active">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg"
+     width="24" height="24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Trophy cup -->
+  <path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/>
+  <!-- Handles -->
+  <path d="M8 6H5a2 2 0 0 0 0 4h3"/>
+  <path d="M16 6h3a2 2 0 0 1 0 4h-3"/>
+  <!-- Stem -->
+  <line x1="12" y1="12" x2="12" y2="17"/>
+  <!-- Base -->
+  <rect x="9" y="17" width="6" height="4" rx="1"/>
+  <!-- Decorative star inside cup -->
+  <path d="M12 6.5l.8 1.6 1.7.2-1.3 1.2.3 1.7-1.5-.8-1.5.8.3-1.7-1.3-1.2 1.7-.2z"/>
+</svg>
+            
+            Challenges</a>
+
+
+
+
+
+
+
+
+            <a href="/ecopost">
+              
+              <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer circle (compass body) -->
+  <circle cx="12" cy="12" r="10"/>
+  
+  <!-- Compass needle -->
+  <polygon points="12 7 14.5 14.5 12 12 9.5 14.5 12 7"/>
+  
+  <!-- Center dot -->
+  <circle cx="12" cy="12" r="1"/>
+  
+  <!-- Direction markers -->
+  <line x1="12" y1="2" x2="12" y2="4"/>
+  <line x1="12" y1="20" x2="12" y2="22"/>
+  <line x1="2" y1="12" x2="4" y2="12"/>
+  <line x1="20" y1="12" x2="22" y2="12"/>
+</svg>
+              
+              
+              Explore</a>
+
+
+
+
+
+
+
+          <a href="/leaderboard">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Podium bars -->
+  <rect x="4" y="12" width="4" height="8" rx="1"/>
+  <rect x="10" y="8" width="4" height="12" rx="1"/>
+  <rect x="16" y="4" width="4" height="16" rx="1"/>
+  
+  <!-- Crowns / indicators above each bar -->
+  <path d="M6 11l.8-1 .8 1 .8-1 .8 1" />     <!-- Small crown above 2nd place -->
+  <path d="M12 7l1-1 1 1 1-1 1 1" />          <!-- Medium crown above 1st place -->
+  <path d="M18 3l.8-1 .8 1 .8-1 .8 1" />      <!-- Small crown above 3rd place -->
+</svg>
+
+            
+            
+            Leaderboard</a>
+
+
+
+
+
+
+          <a href="/course">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Book outline -->
+  <path d="M4 19V6a2 2 0 0 1 2-2h6v15H6a2 2 0 0 1-2-2z"/>
+  <path d="M20 19V6a2 2 0 0 0-2-2h-6v15h6a2 2 0 0 0 2-2z"/>
+  <!-- Center fold line -->
+  <line x1="12" y1="4" x2="12" y2="20"/>
+  
+  <!-- Left page lines -->
+  <line x1="6.5" y1="8" x2="10" y2="8"/>
+  <line x1="6.5" y1="11" x2="10" y2="11"/>
+  <line x1="6.5" y1="14" x2="10" y2="14"/>
+  
+  <!-- Right page lines -->
+  <line x1="14" y1="8" x2="17.5" y2="8"/>
+  <line x1="14" y1="11" x2="17.5" y2="11"/>
+  <line x1="14" y1="14" x2="17.5" y2="14"/>
+  
+  <!-- Elegant bookmark -->
+  <path d="M12 4v4l1.5-1 1.5 1V4"/>
+</svg>
+
+            
+            Courses</a>
+
+
+
+
+
+
+          <a href="/resource">
+   
+
+            <i class="fa-solid fa-bag-shopping"> </i> 
+                  Ecoproducts</a>
+
+
+
+
+
+
+
+          <a href="/events"> 
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Calendar frame -->
+  <rect x="3" y="5" width="18" height="16" rx="2" ry="2"/>
+  <!-- Top binding lines -->
+  <line x1="16" y1="3" x2="16" y2="7"/>
+  <line x1="8" y1="3" x2="8" y2="7"/>
+  <!-- Horizontal divider -->
+  <line x1="3" y1="11" x2="21" y2="11"/>
+  <!-- Event dots -->
+  <circle cx="8" cy="15" r="1"/>
+  <circle cx="12" cy="15" r="1"/>
+  <circle cx="16" cy="15" r="1"/>
+</svg>
+            
+            
+             Events</a>
+
+
+
+
+
+
+
+          <a href="/profile">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Head outline -->
+  <circle cx="12" cy="8" r="4"/>
+  
+  <!-- Eyes -->
+  <circle cx="10.5" cy="7.5" r="0.5"/>
+  <circle cx="13.5" cy="7.5" r="0.5"/>
+  
+  <!-- Smile -->
+  <path d="M10 9.5c.5.5 1 .7 2 .7s1.5-.2 2-.7"/>
+  
+  <!-- Shoulders / body -->
+  <path d="M4 20c0-3.5 4-6 8-6s8 2.5 8 6"/>
+</svg>
+
+            
+            Profile</a>
+
+
+
+
+
+
+
+          <a href="/logout">
+            
+            <svg style="margin-right:8px" xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" fill="none" stroke="currentColor" 
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+  <polyline points="16 17 21 12 16 7"/>
+  <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg> 
+
+
+Logout</a>
+
+
+
+
+
+        </nav>
+      </div>
+    </aside>
+
+
+
+  <main class="main-content">
+    <div class="header">
+    <h1><span class="material-icons">eco</span> Choose a Quiz Topic</h1>
+    <p>Select a topic below to start your eco-friendly learning journey:</p>
+</div>
+  
+    <section class="topics">
+      <div class="topic-card" onclick="startQuiz('waste')"><h3>♻ Waste Management</h3></div>
+      <div class="topic-card" onclick="startQuiz('water')"><h3>💧 Water Pollution</h3></div>
+      <div class="topic-card" onclick="startQuiz('air')"><h3>🌬 Air Pollution</h3></div>
+      <div class="topic-card" onclick="startQuiz('climate')"><h3>🔥 Climate Change</h3></div>
+      <div class="topic-card" onclick="startQuiz('energy')"><h3>⚡ Renewable Energy</h3></div>
+      <div class="topic-card" onclick="startQuiz('biodiversity')"><h3>🦋 Biodiversity</h3></div>
+      <div class="topic-card" onclick="startQuiz('forests')"><h3>🌳 Forest Conservation</h3></div>
+      <div class="topic-card" onclick="startQuiz('oceans')"><h3>🌊 Ocean Protection</h3></div>
+      <div class="topic-card" onclick="startQuiz('sustainable')"><h3>🏡 Sustainable Living</h3></div>
+      <div class="topic-card" onclick="startQuiz('recycling')"><h3>🔄 Recycling</h3></div>
+    </section>
+
+    <div class="quiz-container" id="quizContainer">
+      <div class="quiz-card" id="quiz">
+        <div class="instruction" id="instructionBox"></div>
+        <div class="quiz-header">
+          <h2 id="question">Question text</h2>
+        </div>
+        <ul class="options" id="options"></ul>
+        <div class="quiz-footer">
+          <button class="btn" id="prevBtn" disabled><span class="material-icons">arrow_back</span> Previous</button>
+          <button class="btn" id="nextBtn"><span class="material-icons">arrow_forward</span> Next</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const quizData = {
+      waste: {
+        instruction: "♻ Waste Management Quiz — Test your knowledge about reducing, reusing, and recycling!",
+        questions: [
+          {question: "What is the 3R principle?", options: ["Read, Recall, Respond", "Reduce, Reuse, Recycle", "Run, Rest, Repeat", "Reuse, Repair, Rent"], answer: "Reduce, Reuse, Recycle"},
+          {question: "Which of these is biodegradable?", options: ["Plastic", "Glass", "Banana Peel", "Metal"], answer: "Banana Peel"},
+          {question: "E-waste refers to?", options: ["Energy waste", "Electronic waste", "Earth waste", "Eco waste"], answer: "Electronic waste"},
+          {question: "Which item can be composted?", options: ["Paper", "Battery", "Plastic Bottle", "Glass"], answer: "Paper"},
+          {question: "Best way to reduce waste?", options: ["Burning", "Recycling", "Dumping", "Landfills"], answer: "Recycling"}
+        ]
+      },
+      water: {
+        instruction: "💧 Water Pollution Quiz — Learn about clean water and its challenges.",
+        questions: [
+          {question: "Main cause of water pollution?", options: ["Industrial Waste", "Sunlight", "Wind", "Trees"], answer: "Industrial Waste"},
+          {question: "Which disease is caused by polluted water?", options: ["Diabetes", "Cholera", "Asthma", "Cancer"], answer: "Cholera"},
+          {question: "Safe drinking water is called?", options: ["Hard water", "Soft water", "Potable water", "Rainwater"], answer: "Potable water"},
+          {question: "Which sector uses the most freshwater?", options: ["Agriculture", "Industry", "Domestic", "Transport"], answer: "Agriculture"},
+          {question: "Ocean pollution is mainly due to?", options: ["Plastic waste", "CO2", "Trees", "Wind"], answer: "Plastic waste"}
+        ]
+      },
+      air: {
+        instruction: "🌬 Air Pollution Quiz — How much do you know about our air quality?",
+        questions: [
+          {question: "Main cause of air pollution?", options: ["Vehicles", "Oceans", "Forests", "Mountains"], answer: "Vehicles"},
+          {question: "Which gas causes global warming?", options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Helium"], answer: "Carbon dioxide"},
+          {question: "Which layer protects us from UV rays?", options: ["Ozone layer", "Troposphere", "Stratosphere", "Ionosphere"], answer: "Ozone layer"},
+          {question: "What is smog?", options: ["Fog + Smoke", "Rain + Dust", "Snow + Mist", "Clouds + Wind"], answer: "Fog + Smoke"},
+          {question: "Which disease is caused by polluted air?", options: ["Asthma", "Diabetes", "Arthritis", "Typhoid"], answer: "Asthma"}
+        ]
+      },
+      climate: {
+        instruction: "🔥 Climate Change Quiz — Test your awareness on climate change.",
+        questions: [
+          {question: "Main cause of climate change?", options: ["Greenhouse gases", "Trees", "Rain", "Earthquakes"], answer: "Greenhouse gases"},
+          {question: "Which gas is most responsible?", options: ["CO2", "Oxygen", "Nitrogen", "Hydrogen"], answer: "CO2"},
+          {question: "Melting glaciers cause?", options: ["Sea level rise", "Earthquakes", "Volcanoes", "Wind"], answer: "Sea level rise"},
+          {question: "Which energy is sustainable?", options: ["Solar", "Coal", "Oil", "Gas"], answer: "Solar"},
+          {question: "Which global deal fights climate change?", options: ["Paris Agreement", "Kyoto Protocol", "UN Charter", "NATO"], answer: "Paris Agreement"}
+        ]
+      },
+      energy: {
+        instruction: "⚡ Renewable Energy Quiz — Learn about clean energy sources.",
+        questions: [
+          {question: "Which is renewable?", options: ["Solar", "Coal", "Oil", "Gas"], answer: "Solar"},
+          {question: "Which is non-renewable?", options: ["Wind", "Sunlight", "Coal", "Water"], answer: "Coal"},
+          {question: "Which device uses solar power?", options: ["Solar panel", "Battery", "Turbine", "Generator"], answer: "Solar panel"},
+          {question: "Hydropower comes from?", options: ["Water", "Air", "Sun", "Fire"], answer: "Water"},
+          {question: "Which is clean energy?", options: ["Wind", "Coal", "Oil", "Gas"], answer: "Wind"}
+        ]
+      },
+      biodiversity: {
+        instruction: "🦋 Biodiversity Quiz — Explore life on Earth.",
+        questions: [
+          {question: "Biodiversity means?", options: ["Variety of life", "Pollution", "Weather", "Rocks"], answer: "Variety of life"},
+          {question: "Which is a threat to biodiversity?", options: ["Deforestation", "Planting trees", "Organic farming", "Recycling"], answer: "Deforestation"},
+          {question: "Which country has the Amazon forest?", options: ["Brazil", "India", "China", "USA"], answer: "Brazil"},
+          {question: "Coral reefs are?", options: ["Marine ecosystem", "Mountains", "Deserts", "Rivers"], answer: "Marine ecosystem"},
+          {question: "Which species is endangered?", options: ["Tiger", "Dog", "Cow", "Cat"], answer: "Tiger"}
+        ]
+      },
+      forests: {
+        instruction: "🌳 Forest Conservation Quiz — Protect our green lungs.",
+        questions: [
+          {question: "Main cause of deforestation?", options: ["Logging", "Planting", "Rainfall", "Soil"], answer: "Logging"},
+          {question: "Forests give us?", options: ["Oxygen", "Plastic", "Iron", "Concrete"], answer: "Oxygen"},
+          {question: "Which forest is the largest?", options: ["Amazon", "Sundarbans", "Congo", "Taiga"], answer: "Amazon"},
+          {question: "Planting trees is called?", options: ["Afforestation", "Deforestation", "Pollution", "Cultivation"], answer: "Afforestation"},
+          {question: "Chipko Movement was in?", options: ["India", "USA", "Brazil", "China"], answer: "India"}
+        ]
+      },
+      oceans: {
+        instruction: "🌊 Ocean Protection Quiz — Keep our oceans alive.",
+        questions: [
+          {question: "Largest ocean?", options: ["Pacific", "Atlantic", "Indian", "Arctic"], answer: "Pacific"},
+          {question: "Main pollutant in oceans?", options: ["Plastic", "Wood", "Glass", "Sand"], answer: "Plastic"},
+          {question: "Coral reefs need?", options: ["Warm water", "Ice", "Desert", "Mountains"], answer: "Warm water"},
+          {question: "Ocean acidification is due to?", options: ["CO2", "Oxygen", "Nitrogen", "Methane"], answer: "CO2"},
+          {question: "Which animal is at risk?", options: ["Sea turtles", "Dogs", "Cats", "Horses"], answer: "Sea turtles"}
+        ]
+      },
+      sustainable: {
+        instruction: "🏡 Sustainable Living Quiz — Build a greener lifestyle.",
+        questions: [
+          {question: "Which is eco-friendly?", options: ["Reusable bag", "Plastic bag", "Single-use cup", "Styrofoam"], answer: "Reusable bag"},
+          {question: "Which reduces carbon footprint?", options: ["Cycling", "Driving", "Flying", "Smoking"], answer: "Cycling"},
+          {question: "Which uses less energy?", options: ["LED bulb", "Incandescent bulb", "Halogen bulb", "Fluorescent bulb"], answer: "LED bulb"},
+          {question: "Which is renewable?", options: ["Solar", "Coal", "Gas", "Oil"], answer: "Solar"},
+          {question: "Zero waste means?", options: ["No landfill", "More landfill", "Burn waste", "Dump waste"], answer: "No landfill"}
+        ]
+      },
+      recycling: {
+        instruction: "🔄 Recycling Quiz — Give waste a second life.",
+        questions: [
+          {question: "Which can be recycled?", options: ["Glass bottle", "Food waste", "Battery acid", "Oil"], answer: "Glass bottle"},
+          {question: "Which color bin is for recycling (in many places)?", options: ["Blue", "Red", "Green", "Black"], answer: "Blue"},
+          {question: "Paper is made from?", options: ["Wood", "Plastic", "Metal", "Stone"], answer: "Wood"},
+          {question: "Which reduces waste?", options: ["Reusing", "Burning", "Dumping", "Throwing"], answer: "Reusing"},
+          {question: "Recycling saves?", options: ["Energy", "Pollution", "Resources", "All of these"], answer: "All of these"}
+        ]
+      }
+    };
+
+    let currentTopic = null;
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    function startQuiz(topic) {
+      currentTopic = topic;
+      currentQuestion = 0;
+      score = 0;
+      userAnswers = [];
+      const quizContainer = document.getElementById("quizContainer");
+      const quizEl = document.getElementById("quiz");
+      quizContainer.style.display = "flex";
+      quizEl.innerHTML = `
+        <div class="instruction" id="instructionBox">${quizData[topic].instruction}</div>
+        <div class="quiz-header"><h2 id="question"></h2></div>
+        <ul class="options" id="options"></ul>
+        <div class="quiz-footer">
+          <button class="btn" id="prevBtn" disabled><span class="material-icons">arrow_back</span> Previous</button>
+          <button class="btn" id="nextBtn"><span class="material-icons">arrow_forward</span> Next</button>
+        </div>`;
+  
+      const questionEl = document.getElementById("question");
+      const optionsEl = document.getElementById("options");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+
+      nextBtn.replaceWith(nextBtn.cloneNode(true));
+      prevBtn.replaceWith(prevBtn.cloneNode(true));
+
+    
+      document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+      document.getElementById("prevBtn").addEventListener("click", prevQuestion);
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const questionEl = document.getElementById("question");
+      const optionsEl = document.getElementById("options");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      
+      const q = quizData[currentTopic].questions[currentQuestion];
+      questionEl.textContent = `${currentQuestion + 1}. ${q.question}`;
+      optionsEl.innerHTML = "";
+      q.options.forEach(opt => {
+        const li = document.createElement("li");
+        li.textContent = opt;
+        li.onclick = () => selectOption(li, opt);
+        if (userAnswers[currentQuestion] === opt) {
+          li.classList.add("selected");
+        }
+        optionsEl.appendChild(li);
+      });
+      prevBtn.disabled = currentQuestion === 0;
+      nextBtn.textContent = currentQuestion === quizData[currentTopic].questions.length - 1 ? "Finish" : "Next";
+    }
+
+    function selectOption(li, option) {
+      const optionsEl = document.getElementById("options");
+      [...optionsEl.children].forEach(el => el.classList.remove("selected"));
+      li.classList.add("selected");
+      userAnswers[currentQuestion] = option;
+    }
+
+    function nextQuestion() {
+      if (!userAnswers[currentQuestion]) {
+        alert("Please select an option before continuing.");
+        return;
+      }
+      if (currentQuestion < quizData[currentTopic].questions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        calculateScore();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function calculateScore() {
+      score = 0;
+      quizData[currentTopic].questions.forEach((q, i) => {
+        if (userAnswers[i] === q.answer) score++;
+      });
+      const quizEl = document.getElementById("quiz");
+      quizEl.innerHTML = `
+        <div class="score-card">
+          <h2>Your Score: ${score}/${quizData[currentTopic].questions.length}</h2>
+          <p>Great job! Want to improve your score? Give it another shot.</p>
+          <button class="btn" onclick="restartQuiz()"><span class="material-icons">refresh</span> Try Again</button>
+        </div>`;
+    }
+
+    function restartQuiz() {
+      startQuiz(currentTopic);
+    }
+  </script>
+</body>
+</html>
